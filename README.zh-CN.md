@@ -1,8 +1,8 @@
 # Continuity Camera Capability Shim
 
-让黑苹果（无 T2 / 非 Apple Silicon）在 macOS 26 上启用 **连续互通相机（Continuity Camera）** 的用户态补丁。适用于 iPhone 已被识别为相机、但视频永远出不来的机器。
-
 [English](README.md)
+
+让黑苹果（无 T2 / 非 Apple Silicon）在 macOS 26 上启用 **连续互通相机（Continuity Camera）** 的用户态补丁。适用于 iPhone 已被识别为相机、但视频永远出不来的机器。
 
 > **TL;DR** — On hackintoshes where `VCHardwareSettingsMac` reports the remote-camera
 > capability bits as 0, AVConference cannot negotiate the remote camera
@@ -101,7 +101,7 @@ lsof -p "$(pgrep -x avconferenced)"        | grep caps.dylib
 
 - 实测：macOS 26.7.3（25G342），AMD Ryzen 9 9955HX + RTX 5070 Laptop（NullMoth/NVMTL），iPhone 12 mini（iOS 27.2）；无线（AWDL/LLW）与 USB 直连均可用。
 - 需要 **AMFI 放宽**（OpenCore `boot-args`：`amfi_get_out_of_my_way=0x1 amfi=0x80`），否则带签名进程不会接受 `DYLD_INSERT_LIBRARIES`。SIP 状态未单独验证。
-- 适用于「相机枚举正常、协商失败」的机器；如果连设备都不出现，先检查 BLE/AWDL 与 `ContinuityCaptureAgent`。
+- 适用于「相机枚举正常、协商失败」的机器；如果连设备都不出现，先检查 BLE/AWDL 与 `ContinuityCaptureAgent`（见 `docs/连续互通-AWDL改动记录.md`）。
 - 真 Mac / 能力位本来就是 1 的机器 **不需要** 这个补丁。
 
 ## 7. 风险与注意
@@ -133,3 +133,5 @@ LICENSE                       MIT
 
 > `bin/caps.dylib` 只是方便没有装 Xcode CLT 的机器 / 想直接对比二进制的人；
 > `install.sh` 默认会从 `src/caps.m` 重新编译。该预编译文件是 **x86_64**（黑苹果常见平台）。
+
+相关记录：`docs/连续互通-AWDL改动记录.md`（第 24 节及 24.1）、`STATE.md`。

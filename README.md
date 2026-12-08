@@ -164,7 +164,7 @@ src/caps.m                     injection library source (swizzles five capabilit
 src/install.sh                 install / status / uninstall
 src/camera-caps-guard.sh       self-healing guard (agent + avconferenced)
 src/com.dsh.camera-caps.plist  LaunchAgent template
-bin/caps.dylib                 prebuilt library (x86_64, built on macOS 26.7.3)
+bin/caps.dylib                 prebuilt library (x86_64, ad-hoc signed, built on macOS 26.7.3)
 LICENSE                        MIT
 ```
 
